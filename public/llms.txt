@@ -1,0 +1,50 @@
+# Rommel Angelo Goza
+
+> Portfolio of Rommel Angelo Goza, a software developer based in Bacolod City, Philippines, building developer tools, CLI utilities, MCP tooling, and web applications.
+
+Rommel Angelo Goza has two years of experience building developer tools and web software, primarily in JavaScript, React, and Node.js, backed by Supabase or Firebase and deployed on Cloudflare, Vercel, and Render.
+
+- Location: Bacolod City, Philippines
+- Role: Software Developer (available for projects and full-time roles)
+- Contact: mailto:ragoza.builds@gmail.com
+- Experience: Freelance Software Developer (2024 to Present); Remotasks Video Annotator (2026 to Present); Vercon Marketing Inc. IT Specialist (Feb 2026 to June 2026)
+- Education: B.S. in Information Technology, STI West Negros University (2022 to 2026)
+- Stack: JavaScript, React, Next.js, React Native, Tailwind CSS, Node.js, Fastify, Express, Python, Java, C#, PostgreSQL, Supabase, Firebase, MySQL, Redis, Playwright, OAuth 2.0, JWT Auth, Argon2, Cloudflare, Vercel, Render
+
+## Pages
+
+- [Home](https://ragoza.pages.dev/): Profile, resume summary, active release announcements, recent projects, technical stack, GitHub activity, and direct contact form.
+- [All Projects](https://ragoza.pages.dev/projects): Filterable catalog of all developer tools, MCP utilities, and web applications built by Rommel Angelo Goza.
+
+## Projects
+
+- [easterite](https://ragoza.pages.dev/projects/easterite): Post-edit AI code audit and receipt tool ("Get a receipt for every file your AI agent edits."), released 2026-12-10 (v0.1.0).
+- [barstile](https://ragoza.pages.dev/projects/barstile): Self-hosted, non-interactive bot protection for Node.js and web apps (`npm install barstile`), released 2026-11-10 (v1.2.1).
+- [preva-cli](https://ragoza.pages.dev/projects/preva): Git CLI wrapper with interactive preview (`npm install -g preva-cli`), released 2026-10-18.
+- [prins-cli](https://ragoza.pages.dev/projects/prins): npm pre-install package inspector CLI (`npm install -g prins-cli`), released 2026-10-16.
+- [depshred](https://ragoza.pages.dev/projects/depshred): Node.js dependency cleanup CLI utilizing AST checks and native Node APIs (`npx depshred`), released 2026-10-11.
+
+## Live Sites & Packages
+
+- [Easterite Website](https://easterite.pages.dev): Official documentation and landing page for Easterite.
+- [Barstile Website](https://barstile.pages.dev): Official documentation and landing page for Barstile.
+- [barstile on npm](https://www.npmjs.com/package/barstile): npm package registry entry for `barstile`.
+- [preva-cli on npm](https://www.npmjs.com/package/preva-cli): npm package registry entry for `preva-cli`.
+- [prins-cli on npm](https://www.npmjs.com/package/prins-cli): npm package registry entry for `prins-cli`.
+- [depshred on npm](https://www.npmjs.com/package/depshred): npm package registry entry for `depshred`.
+
+## Source Repositories
+
+- [easterite on GitHub](https://github.com/gozajpeg/easterite): Source repository for Easterite.
+- [barstile on GitHub](https://github.com/gozajpeg/barstile): Source repository for Barstile.
+- [preva on GitHub](https://github.com/gozajpeg/preva): Source repository for `preva-cli`.
+- [prins on GitHub](https://github.com/gozajpeg/prins): Source repository for `prins-cli`.
+- [depshred on GitHub](https://github.com/gozajpeg/depshred): Source repository for `depshred`.
+
+## Optional
+
+- [GitHub Profile](https://github.com/gozajpeg): Open-source repositories and contribution history (@gozajpeg).
+- [LinkedIn Profile](https://www.linkedin.com/in/rommel-angelo-goza-264a72421/): Professional background and work history.
+- [Instagram Profile](https://www.instagram.com/jelonaticz): Personal social profile (@jelonaticz).
+- [Security Policy](https://ragoza.pages.dev/.well-known/security.txt): RFC 9116 vulnerability disclosure contact policy.
+- [XML Sitemap](https://ragoza.pages.dev/sitemap.xml): Canonical XML sitemap of public routes.

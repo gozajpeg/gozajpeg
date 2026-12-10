@@ -17,6 +17,16 @@ export const bannerData = [
     ctaText: 'Visit Barstile',
     ctaUrl: 'https://barstile.pages.dev',
   },
+  {
+    id: 'easterite-v1',
+    active: true,
+    version: '',
+    logo: worksLogos.easterite,
+    title: 'Easterite 0.1.0',
+    subtitle: 'Use Easterite Now!',
+    ctaText: 'Visit Easterite',
+    ctaUrl: 'https://easterite.pages.dev',
+  }, 
 ];
 
 export const fallbackBannerQuote =

@@ -62,5 +62,22 @@ export const projectsData = [
     logo: worksLogos.barstile,
     preview: worksLogos.barstilePreview,
     tech: ['Node.js', 'Bot Protection', 'Native APIs'],
-  }
+  },
+  {
+  id: 'easterite',
+    name: 'easterite',
+    title: 'easterite',
+    categories: ['MCP', 'Websites'],
+    released: '12-10-2026',
+    tagline: 'Get a receipt for every file your AI agent edits.',
+    repo: 'easterite',
+    branch: 'master',
+    website: 'https://easterite.pages.dev',
+    github: 'https://github.com/gozajpeg/easterite',
+    npm: '',
+    command: '',
+    logo: worksLogos.easterite,
+    preview: worksLogos.easteritePreview,
+    tech: ['Node.js', 'Bot Protection', 'Native APIs'],
+  },
 ];
