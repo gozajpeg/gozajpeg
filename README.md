@@ -26,9 +26,10 @@ I am a software developer with two years of experience building developer tools 
 
 ---
 
-### Projects
+### Projects I Delivered
 
 <p align="left">
+  <a href="https://github.com/easterite/easterite" title="easterite - AI agent receipt MCP"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/easterite.svg" alt="barstile" height="100" align="middle"></a>
   <a href="https://github.com/gozajpeg/barstile" title="barstile - Self-hosted bot protection"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/barstile.svg" alt="barstile" height="100" align="middle" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/gozajpeg/depshred" title="depshred - Clean up node_modules"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/depshred.webp" alt="depshred" height="100" align="middle" /></a>
@@ -51,6 +52,7 @@ I am a software developer with two years of experience building developer tools 
 
 #### Backend & Languages
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-DC382D?style=for-the-badge&logo=rust&logoColor=white)
 ![Fastify](https://img.shields.io/badge/Fastify-000000?style=for-the-badge&logo=fastify&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)

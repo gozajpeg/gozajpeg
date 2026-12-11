@@ -73,7 +73,7 @@ export const projectsData = [
     repo: 'easterite',
     branch: 'master',
     website: 'https://easterite.pages.dev',
-    github: 'https://github.com/gozajpeg/easterite',
+    github: 'https://github.com/easterite/easterite',
     npm: '',
     command: '',
     logo: worksLogos.easterite,

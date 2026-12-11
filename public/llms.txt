@@ -35,7 +35,7 @@ Rommel Angelo Goza has two years of experience building developer tools and web 
 
 ## Source Repositories
 
-- [easterite on GitHub](https://github.com/gozajpeg/easterite): Source repository for Easterite.
+- [easterite on GitHub](https://github.com/easterite/easterite): Source repository for Easterite.
 - [barstile on GitHub](https://github.com/gozajpeg/barstile): Source repository for Barstile.
 - [preva on GitHub](https://github.com/gozajpeg/preva): Source repository for `preva-cli`.
 - [prins on GitHub](https://github.com/gozajpeg/prins): Source repository for `prins-cli`.
