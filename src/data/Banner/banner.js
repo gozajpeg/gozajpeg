@@ -12,7 +12,7 @@ export const bannerData = [
     active: true,
     version: 'B1',
     logo: worksLogos.barstile,
-    title: 'Barstile 1.2.1',
+    title: 'Barstile 1.2.2',
     subtitle: 'is now released publicly!',
     ctaText: 'Visit Barstile',
     ctaUrl: 'https://barstile.pages.dev',
@@ -27,6 +27,16 @@ export const bannerData = [
     ctaText: 'Visit Easterite',
     ctaUrl: 'https://easterite.pages.dev',
   }, 
+  {
+    id: 'gemin-v1',
+    active: true,
+    version: '',
+    logo: worksLogos.gemin,
+    title: 'Gemin',
+    subtitle: 'Tune your agent with Gemin!',
+    ctaText: 'Visit Gemin',
+    ctaUrl: 'https://github.com/gozajpeg/gemin',
+  }
 ];
 
 export const fallbackBannerQuote =

@@ -64,7 +64,7 @@ export const projectsData = [
     tech: ['Node.js', 'Bot Protection', 'Native APIs'],
   },
   {
-  id: 'easterite',
+    id: 'easterite',
     name: 'easterite',
     title: 'easterite',
     categories: ['MCP', 'Websites'],
@@ -80,4 +80,20 @@ export const projectsData = [
     preview: worksLogos.easteritePreview,
     tech: ['Node.js', 'Bot Protection', 'Native APIs'],
   },
+  {
+    id: 'gemin',
+    name: 'gemin',
+    title: 'gemin',
+    categories: ['Skills'],
+    released: '12-13-2026',
+    tagline: 'An opt-in skill that makes your AI agent reason carefully',
+    repo: 'gemin',
+    branch: 'master',
+    website: '',
+    github: 'https://github.com/gozajpeg/gemin',
+    npm: '',
+    command: '',
+    logo: worksLogos.gemin,
+    tech: ['Node.js', 'Project Management', 'Native APIs'],
+  }
 ];

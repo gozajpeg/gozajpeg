@@ -204,6 +204,272 @@ html.theme-transitioning body {
   }
 }
 
+/* ─── GITHUB-RENDERED README PREVIEW TYPOGRAPHY & TABLES ────────────────── */
+.readme-content {
+  color: var(--color-ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  word-wrap: break-word;
+}
+
+.readme-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+.readme-content > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+.readme-content [align="center"] {
+  text-align: center;
+}
+
+.readme-content [align="right"] {
+  text-align: right;
+}
+
+.readme-content .markdown-heading {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.readme-content .markdown-heading > h1,
+.readme-content .markdown-heading > h2,
+.readme-content .markdown-heading > h3,
+.readme-content .markdown-heading > h4,
+.readme-content .markdown-heading > h5,
+.readme-content .markdown-heading > h6 {
+  margin: 0;
+}
+
+.readme-content h1,
+.readme-content h2,
+.readme-content h3,
+.readme-content h4,
+.readme-content h5,
+.readme-content h6 {
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.readme-content h1 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.readme-content h2 {
+  font-size: 1.2rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.readme-content h3 {
+  font-size: 1.05rem;
+}
+
+.readme-content h4 {
+  font-size: 0.95rem;
+}
+
+.readme-content p,
+.readme-content ul,
+.readme-content ol,
+.readme-content blockquote,
+.readme-content pre,
+.readme-content markdown-accessiblity-table,
+.readme-content table,
+.readme-content .snippet-clipboard-content,
+.readme-content .highlight,
+.readme-content .markdown-alert {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.readme-content ul,
+.readme-content ol {
+  padding-left: 1.5rem;
+}
+
+.readme-content ul {
+  list-style-type: disc;
+}
+
+.readme-content ol {
+  list-style-type: decimal;
+}
+
+.readme-content li + li {
+  margin-top: 0.3rem;
+}
+
+.readme-content strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.readme-content a {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-ink-muted);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.readme-content a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.readme-content hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0;
+}
+
+.readme-content img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.readme-content a > img {
+  border-radius: 0.25rem;
+}
+
+.readme-content code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink);
+  background-color: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+}
+
+.readme-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+}
+
+.readme-content .snippet-clipboard-content > pre,
+.readme-content .highlight > pre {
+  margin-bottom: 0;
+}
+
+.readme-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.readme-content blockquote {
+  padding: 0.25rem 1rem;
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-ink-soft);
+}
+
+.readme-content blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+.readme-content .markdown-alert {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-ink);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface-hover);
+}
+
+.readme-content .markdown-alert > *:last-child {
+  margin-bottom: 0;
+}
+
+.readme-content .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.4rem;
+}
+
+.readme-content .markdown-alert-title svg {
+  display: inline-block;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.readme-content markdown-accessiblity-table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.readme-content markdown-accessiblity-table > table {
+  margin-bottom: 0;
+}
+
+.readme-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+.readme-content th,
+.readme-content td {
+  border: 1px solid var(--color-border);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+
+.readme-content th {
+  color: var(--color-ink);
+  font-weight: 600;
+  background-color: var(--color-surface-hover);
+}
+
+.readme-content td[align="center"],
+.readme-content th[align="center"] {
+  text-align: center;
+}
+
+.readme-content td[valign="middle"],
+.readme-content th[valign="middle"] {
+  vertical-align: middle;
+}
+
+.readme-content td > *:first-child,
+.readme-content td .markdown-heading:first-child {
+  margin-top: 0;
+}
+
+.readme-content td > *:last-child {
+  margin-bottom: 0;
+}
+
+.readme-content td h1 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0.35rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

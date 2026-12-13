@@ -5,6 +5,7 @@ import barstile from './barstile.svg';
 import barstilePreview from '../previews/barstilepreview.webp';
 import easterite from './easterite.svg';
 import easteritePreview from '../previews/easteritepreview.webp';
+import gemin from './gemin.webp';
 
 export default {
   prins,
@@ -14,4 +15,5 @@ export default {
   barstilePreview,
   easterite,
   easteritePreview,
+  gemin,
 };
