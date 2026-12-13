@@ -29,7 +29,8 @@ I am a software developer with two years of experience building developer tools 
 ### Projects I Delivered
 
 <p align="left">
-  <a href="https://github.com/easterite/easterite" title="easterite - AI agent receipt MCP"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/easterite.svg" alt="barstile" height="100" align="middle"></a>
+   <a href="https://github.com/gozajpeg/gemin" title="Gemin - AI reasoning SKILL"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/gemin.webp" alt="gemin" height="100" align="middle"></a>
+  <a href="https://github.com/easterite/easterite" title="easterite - AI agent receipt MCP"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/easterite.svg" alt="easterite" height="100" align="middle"></a>
   <a href="https://github.com/gozajpeg/barstile" title="barstile - Self-hosted bot protection"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/barstile.svg" alt="barstile" height="100" align="middle" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/gozajpeg/depshred" title="depshred - Clean up node_modules"><img src="https://raw.githubusercontent.com/gozajpeg/gozajpeg/main/src/assets/worksLogo/depshred.webp" alt="depshred" height="100" align="middle" /></a>
