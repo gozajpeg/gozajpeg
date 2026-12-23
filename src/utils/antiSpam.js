@@ -1,48 +1,6 @@
-// Anti-Spam Cooldown Utility (localStorage & Browser Fingerprint)
+// Anti-Spam Cooldown Utility (localStorage)
 const STORAGE_KEY = 'portfolio_dm_lock_v1';
 export const COOLDOWN_DURATION_MS = 3 * 60 * 1000; // 3 minutes
-
-/**
- * Generate a deterministic client fingerprint based on hardware/screen/canvas properties
- */
-export function getDeviceFingerprint() {
-  if (typeof window === 'undefined') return 'server';
-  try {
-    const screenInfo = `${window.screen.width}x${window.screen.height}x${window.screen.colorDepth}`;
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const lang = navigator.language || '';
-    const ua = navigator.userAgent || '';
-    const cores = navigator.hardwareConcurrency || 1;
-
-    // Fast canvas render hash
-    let canvasHash = '';
-    const canvas = document.createElement('canvas');
-    canvas.width = 120;
-    canvas.height = 30;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.textBaseline = 'top';
-      ctx.font = '14px Arial';
-      ctx.fillStyle = '#f60';
-      ctx.fillRect(10, 1, 62, 20);
-      ctx.fillStyle = '#069';
-      ctx.fillText('antispam_fp', 2, 15);
-      ctx.fillStyle = 'rgba(102, 204, 0, 0.7)';
-      ctx.fillText('antispam_fp', 4, 17);
-      canvasHash = canvas.toDataURL().slice(-40);
-    }
-
-    const raw = `${screenInfo}|${tz}|${lang}|${cores}|${ua}|${canvasHash}`;
-    let hash = 0;
-    for (let i = 0; i < raw.length; i++) {
-      hash = (hash << 5) - hash + raw.charCodeAt(i);
-      hash |= 0;
-    }
-    return `fp_${Math.abs(hash).toString(36)}`;
-  } catch {
-    return 'fp_fallback';
-  }
-}
 
 /**
  * Clean up legacy cookies and IndexedDB if present from previous versions
@@ -104,11 +62,9 @@ export async function hasUserSentMessage() {
 export async function recordMessageSent(sender = '') {
   if (typeof window === 'undefined') return;
 
-  const fingerprint = getDeviceFingerprint();
   const record = {
     sent: true,
     sender,
-    fingerprint,
     timestamp: Date.now(),
   };
 

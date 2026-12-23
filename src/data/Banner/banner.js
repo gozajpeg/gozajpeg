@@ -30,10 +30,10 @@ export const bannerData = [
   {
     id: 'gemin-v1',
     active: true,
-    version: '',
+    version: 'G1',
     logo: worksLogos.gemin,
     title: 'Gemin',
-    subtitle: 'Tune your agent with Gemin!',
+    subtitle: 'G1 series is coming soon.',
     ctaText: 'Visit Gemin',
     ctaUrl: 'https://github.com/gozajpeg/gemin',
   }

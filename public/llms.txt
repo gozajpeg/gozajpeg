@@ -18,8 +18,9 @@ Rommel Angelo Goza has two years of experience building developer tools and web 
 
 ## Projects
 
+- [gemin](https://ragoza.pages.dev/projects/gemin): A behavior skill that changes how your agent checks and responds, released 2026-12-13.
 - [easterite](https://ragoza.pages.dev/projects/easterite): Post-edit AI code audit and receipt tool ("Get a receipt for every file your AI agent edits."), released 2026-12-10 (v0.1.0).
-- [barstile](https://ragoza.pages.dev/projects/barstile): Self-hosted, non-interactive bot protection for Node.js and web apps (`npm install barstile`), released 2026-11-10 (v1.2.1).
+- [barstile](https://ragoza.pages.dev/projects/barstile): Self-hosted, non-interactive bot protection for Node.js and web apps (`npm install barstile`), released 2026-11-10 (v1.2.2).
 - [preva-cli](https://ragoza.pages.dev/projects/preva): Git CLI wrapper with interactive preview (`npm install -g preva-cli`), released 2026-10-18.
 - [prins-cli](https://ragoza.pages.dev/projects/prins): npm pre-install package inspector CLI (`npm install -g prins-cli`), released 2026-10-16.
 - [depshred](https://ragoza.pages.dev/projects/depshred): Node.js dependency cleanup CLI utilizing AST checks and native Node APIs (`npx depshred`), released 2026-10-11.
@@ -35,6 +36,7 @@ Rommel Angelo Goza has two years of experience building developer tools and web 
 
 ## Source Repositories
 
+- [gemin on GitHub](https://github.com/gozajpeg/gemin): Source repository for Gemin.
 - [easterite on GitHub](https://github.com/easterite/easterite): Source repository for Easterite.
 - [barstile on GitHub](https://github.com/gozajpeg/barstile): Source repository for Barstile.
 - [preva on GitHub](https://github.com/gozajpeg/preva): Source repository for `preva-cli`.

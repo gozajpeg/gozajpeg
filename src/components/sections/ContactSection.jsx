@@ -4,7 +4,6 @@ import {
   getCooldownRemaining,
   hasUserSentMessage,
   recordMessageSent,
-  getDeviceFingerprint,
 } from '../../utils/antiSpam';
 
 const GRACE_PERIOD_SECONDS = 60; // 1-minute window to modify inquiry
@@ -88,19 +87,19 @@ export default function ContactSection() {
     setErrorMessage('');
 
     try {
-      const fp = getDeviceFingerprint();
-      const params = new URLSearchParams({
-        sender: trimmedSender,
-        message: trimmedMessage,
-        timestamp: new Date().toISOString(),
-        fp,
-      });
-
       const response = await barstileFetch(
-        `https://messages.ragoza-builds.workers.dev?${params.toString()}`,
+        'https://messages.ragoza-builds.workers.dev',
         {
-          method: 'GET',
-          headers: { Accept: 'application/json' },
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            sender: trimmedSender,
+            message: trimmedMessage,
+            timestamp: new Date().toISOString(),
+          }),
         }
       );
 

@@ -2,15 +2,18 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getActiveBanners, fallbackBannerQuote } from '../../data/Banner/banner';
 
-const COLS = 28;
-const ROWS = 7;
+const CELL_W = 20;
+const CELL_H = 18;
+const WAKE_RADIUS = 155;
+const PULSE_PERIOD_MS = 3000;
 
 /**
- * High-Performance Single-Canvas Square-Matrix Wave Background.
- * Replaces 392 individual `will-change` DOM nodes + CSS blur filters with 1 lightweight canvas
- * that pauses automatically when off-screen or hidden by breakpoint.
+ * High-Performance Single-Canvas ASCII Dot Field with Cursor Wake & Idle Radial Pulse.
+ * Renders a calm `·` grid that steps up (`·` -> `:` -> `+` -> `×`) around the pointer on hover,
+ * emits a slow subtle radial pulse when idle, respects `prefers-reduced-motion`,
+ * and pauses automatically when off-screen.
  */
-export function SquareMatrixBackground() {
+export function SquareMatrixBackground({ pointerRef }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -19,10 +22,18 @@ export function SquareMatrixBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
     let rafId = null;
     let isVisible = true;
+    let isActive = true;
     let width = 0;
     let height = 0;
+    let smoothX = -9999;
+    let smoothY = -9999;
+    let wakeStrength = 0;
 
     const updateSize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -35,65 +46,124 @@ export function SquareMatrixBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    updateSize();
-
     const getInkRgb = () => {
       const isDark =
         document.documentElement.getAttribute('data-theme') === 'dark';
       return isDark ? '242, 241, 236' : '20, 20, 19';
     };
 
-    const render = (time) => {
-      if (!isVisible) return;
+    const drawFrame = (time) => {
       if (width === 0 || height === 0) {
         updateSize();
       }
-      if (width > 0 && height > 0) {
-        ctx.clearRect(0, 0, width, height);
-        const rgb = getInkRgb();
-        const cellW = width / COLS;
-        const cellH = height / ROWS;
-        const baseSize = Math.min(cellW, cellH, 15) * 0.72;
-        const t = time * 0.0024;
+      if (width === 0 || height === 0) return;
 
-        for (let r = 0; r < ROWS; r++) {
-          for (let c = 0; c < COLS; c++) {
-            const cx = (c + 0.5) * cellW;
-            const cy = (r + 0.5) * cellH;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = '12px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-            const nx = (cx / width - 0.5) * 2;
-            const ny = (cy / height - 0.5) * 2;
-            const distEdge = Math.hypot(nx, ny);
-            const edgeFade = Math.max(0, 1 - Math.pow(distEdge * 0.78, 2.2));
-            const centerDip =
-              0.38 + 0.62 * Math.min(1, Math.hypot(nx * 1.35, ny * 2.1));
+      const rgb = getInkRgb();
+      const pointer = pointerRef?.current;
+      const hovering = Boolean(pointer?.active);
 
-            const wave = 0.5 + 0.5 * Math.sin(t - (r + c) * 0.28);
-            const scale = 0.62 + 0.38 * wave;
-            const alpha = (0.06 + 0.32 * wave) * edgeFade * centerDip;
+      // Smooth pointer & hover blend so wake fades in/out without snapping
+      if (hovering) {
+        if (wakeStrength < 0.02) {
+          smoothX = pointer.x;
+          smoothY = pointer.y;
+        } else {
+          smoothX += (pointer.x - smoothX) * 0.22;
+          smoothY += (pointer.y - smoothY) * 0.22;
+        }
+        wakeStrength += (1 - wakeStrength) * 0.16;
+      } else {
+        wakeStrength += (0 - wakeStrength) * 0.09;
+      }
 
-            if (alpha > 0.015) {
-              const size = baseSize * scale;
-              const x = cx - size / 2;
-              const y = cy - size / 2;
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const maxPulseRadius = Math.hypot(cx, cy) * 1.05;
+      const pulsePhase = (time % PULSE_PERIOD_MS) / PULSE_PERIOD_MS;
+      const pulseRadius = pulsePhase * maxPulseRadius;
+      const pulseFade = Math.sin(pulsePhase * Math.PI); // Smooth in/out across cycle
+      const pulseWeight = (1 - wakeStrength) * (prefersReducedMotion ? 0 : 1);
 
-              ctx.fillStyle = `rgba(${rgb}, ${alpha * 0.42})`;
-              ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
-              ctx.lineWidth = 1;
+      const cols = Math.floor(width / CELL_W);
+      const rows = Math.floor(height / CELL_H);
+      const offsetX = (width - cols * CELL_W) / 2;
+      const offsetY = (height - rows * CELL_H) / 2;
 
-              ctx.beginPath();
-              if (ctx.roundRect) {
-                ctx.roundRect(x, y, size, size, 2);
-              } else {
-                ctx.rect(x, y, size, size);
-              }
-              ctx.fill();
-              ctx.stroke();
-            }
+      for (let r = 0; r < rows; r++) {
+        const y = offsetY + (r + 0.5) * CELL_H;
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + (c + 0.5) * CELL_W;
+
+          const nx = (x / width - 0.5) * 2;
+          const ny = (y / height - 0.5) * 2;
+          const edge = Math.min(1, Math.abs(nx));
+          const centerDip =
+            0.35 + 0.65 * Math.min(1, Math.hypot(nx * 1.25, ny * 1.9));
+
+          let level = 0;
+
+          if (wakeStrength > 0.01) {
+            const distPointer = Math.hypot(x - smoothX, y - smoothY);
+            const wake = Math.max(0, 1 - distPointer / WAKE_RADIUS) * wakeStrength;
+            if (wake > level) level = wake;
           }
+
+          if (pulseWeight > 0.01) {
+            const distCenter = Math.hypot(x - cx, (y - cy) * 1.45);
+            const bandWidth = 52;
+            const ring = Math.max(0, 1 - Math.abs(distCenter - pulseRadius) / bandWidth);
+            const pulseVal = ring * ring * pulseFade * pulseWeight * centerDip * 0.62;
+            if (pulseVal > level) level = pulseVal;
+          }
+
+          let glyph = '·';
+          let alpha = 0.09 + 0.05 * edge;
+
+          if (level > 0.72) {
+            glyph = '×';
+            alpha = 0.68;
+          } else if (level > 0.46) {
+            glyph = '+';
+            alpha = 0.42;
+          } else if (level > 0.20) {
+            glyph = ':';
+            alpha = 0.24;
+          }
+
+          ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+          ctx.fillText(glyph, x, y);
         }
       }
-      rafId = requestAnimationFrame(render);
+    };
+
+    const render = (time) => {
+      if (!isActive || !isVisible) return;
+      drawFrame(time);
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    updateSize();
+    drawFrame(0);
+
+    // Redraw once JetBrains Mono finishes loading so glyph metrics stay crisp
+    document.fonts?.ready?.then(() => {
+      if (isActive && isVisible) {
+        drawFrame(performance.now());
+      }
+    });
+
+    const handleResize = () => {
+      updateSize();
+      if (prefersReducedMotion && isActive && isVisible) {
+        drawFrame(0);
+      }
     };
 
     const observer = new IntersectionObserver(
@@ -101,7 +171,11 @@ export function SquareMatrixBackground() {
         isVisible = entry.isIntersecting;
         if (isVisible) {
           updateSize();
-          if (!rafId) rafId = requestAnimationFrame(render);
+          if (prefersReducedMotion) {
+            drawFrame(0);
+          } else if (!rafId) {
+            rafId = requestAnimationFrame(render);
+          }
         } else if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = null;
@@ -111,15 +185,18 @@ export function SquareMatrixBackground() {
     );
 
     observer.observe(canvas);
-    window.addEventListener('resize', updateSize, { passive: true });
-    rafId = requestAnimationFrame(render);
+    window.addEventListener('resize', handleResize, { passive: true });
+    if (!prefersReducedMotion) {
+      rafId = requestAnimationFrame(render);
+    }
 
     return () => {
+      isActive = false;
       observer.disconnect();
-      window.removeEventListener('resize', updateSize);
+      window.removeEventListener('resize', handleResize);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [pointerRef]);
 
   return (
     <canvas
@@ -142,6 +219,7 @@ export default function ReleaseBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const pointerRef = useRef({ active: false, x: 0, y: 0 });
 
   const hasMultiple = activeBanners.length > 1;
   const currentBanner = activeBanners[currentIndex % (activeBanners.length || 1)] || null;
@@ -165,19 +243,32 @@ export default function ReleaseBanner() {
     setCurrentIndex((prev) => (prev + 1) % activeBanners.length);
   };
 
+  const handlePointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    pointerRef.current.active = true;
+    pointerRef.current.x = e.clientX - rect.left;
+    pointerRef.current.y = e.clientY - rect.top;
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    pointerRef.current.active = false;
+  };
+
   return (
     <section
       id="banner"
       aria-label={showAnnouncement ? `${currentBanner.title} Release Banner` : 'Statement Banner'}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
       onClick={handleBannerClick}
       className={`relative flex items-center justify-center overflow-hidden bg-transparent h-[136px] sm:h-[168px] px-4 sm:px-6 select-none ${
         hasMultiple && showAnnouncement ? 'cursor-pointer' : ''
       }`}
     >
-      {/* Subtle Square-Matrix Wave Background */}
-      <SquareMatrixBackground />
+      {/* Subtle ASCII Dot Field with Cursor Wake & Idle Radial Pulse */}
+      <SquareMatrixBackground pointerRef={pointerRef} />
 
       {showAnnouncement ? (
         <>
@@ -229,9 +320,11 @@ export default function ReleaseBanner() {
                     className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0"
                   />
                 )}
-                <span className="font-sans text-6xl sm:text-8xl xl:text-[96px] font-black tracking-tighter leading-[0.8] text-ink">
-                  {currentBanner.version}
-                </span>
+                {currentBanner.version && (
+                  <span className="font-sans text-6xl sm:text-8xl xl:text-[96px] font-black tracking-tighter leading-[0.8] text-ink">
+                    {currentBanner.version}
+                  </span>
+                )}
               </div>
 
               {/* Right: Title, Subtitle & Action Button */}

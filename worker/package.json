@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "barstile": "^1.0.0"
+    "barstile": "^1.2.2"
   }
 }
-

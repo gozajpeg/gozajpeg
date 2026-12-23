@@ -78,7 +78,7 @@ export const projectsData = [
     command: '',
     logo: worksLogos.easterite,
     preview: worksLogos.easteritePreview,
-    tech: ['Node.js', 'Bot Protection', 'Native APIs'],
+    tech: ['Node.js', 'MCP', 'Code Audit'],
   },
   {
     id: 'gemin',
@@ -86,7 +86,7 @@ export const projectsData = [
     title: 'gemin',
     categories: ['Skills'],
     released: '12-13-2026',
-    tagline: 'An opt-in skill that makes your AI agent reason carefully',
+    tagline: 'A behavior skill that changes how your agent checks and responds.',
     repo: 'gemin',
     branch: 'master',
     website: '',
@@ -94,6 +94,6 @@ export const projectsData = [
     npm: '',
     command: '',
     logo: worksLogos.gemin,
-    tech: ['Node.js', 'Project Management', 'Native APIs'],
+    tech: ['AI Skill', 'Prompting', 'Workflow'],
   }
 ];
