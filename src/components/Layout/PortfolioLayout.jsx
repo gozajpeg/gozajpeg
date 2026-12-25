@@ -27,6 +27,7 @@ import ProjectsSection, { AllProjectsScreen } from '../sections/ProjectsSection'
 import SkillsSection from '../sections/SkillsSection';
 import GitHubSection from '../sections/GitHubSection';
 import ContactSection from '../sections/ContactSection';
+import BlueprintIntro from '../UI/BlueprintIntro';
 
 export default function PortfolioLayout() {
   const [theme, setTheme] = useState(() => {
@@ -152,6 +153,7 @@ export default function PortfolioLayout() {
 
   return (
     <div className="min-h-screen w-full bg-bg text-ink">
+      <BlueprintIntro />
       {/* ── MINIMALIST FLOATING PILL (Vertical on Desktop, Centered Horizontal on Mobile) ── */}
       <div className="fixed top-4 left-1/2 -translate-x-1/2 lg:top-8 lg:left-8 lg:translate-x-0 z-50">
         <nav
